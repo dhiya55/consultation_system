@@ -1,0 +1,49 @@
+{% include 'base.html' %}
+
+
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center border">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-primary mb-3"><i class="fas fa-heartbeat"></i> Welcome to DocBook</h1>
+        <p class="col-md-8 mx-auto fs-5 text-muted mb-4">
+            The easiest way to find and book appointments with top doctors in your area. Manage your health schedule seamlessly.
+        </p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'doctor_list' %}" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">
+                <i class="fas fa-search me-2"></i> Find a Doctor
+            </a>
+        {% else %}
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm">Get Started</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg px-4 ms-2 rounded-pill">Login</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row text-center mt-5 mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body py-5">
+                <i class="fas fa-user-md fa-3x text-primary mb-4 bg-light p-4 rounded-circle"></i>
+                <h4 class="card-title fw-bold">Expert Doctors</h4>
+                <p class="card-text text-muted">Book consultations with verified, highly-rated medical professionals across various specialties.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body py-5">
+                <i class="fas fa-calendar-check fa-3x text-success mb-4 bg-light p-4 rounded-circle"></i>
+                <h4 class="card-title fw-bold">Easy Scheduling</h4>
+                <p class="card-text text-muted">Pick a time slot that works best for you with our simple, transparent booking system.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4">
+            <div class="card-body py-5">
+                <i class="fas fa-file-medical fa-3x text-info mb-4 bg-light p-4 rounded-circle"></i>
+                <h4 class="card-title fw-bold">Medical Records</h4>
+                <p class="card-text text-muted">Keep track of your past appointments, doctor notes, and prescriptions in one secure place.</p>
+            </div>
+        </div>
+    </div>
+</div>

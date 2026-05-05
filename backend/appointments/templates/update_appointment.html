@@ -1,0 +1,106 @@
+{% include 'base.html' %}
+{% load static %}
+
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <div class="card shadow-sm border-0 rounded-4 mt-4">
+            <div class="card-header bg-primary text-white p-4 rounded-top-4 border-0 d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 fw-bold"><i class="fas fa-notes-medical me-2"></i> Review Appointment</h4>
+                <span class="badge bg-light text-primary fs-6">{{ appt.status }}</span>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="d-flex align-items-center bg-light p-3 rounded-3 h-100">
+                            <i class="fas fa-user-injured fa-2x text-secondary me-3"></i>
+                            <div>
+                                <h6 class="text-muted text-uppercase small fw-bold mb-1">Patient</h6>
+                                <h5 class="fw-bold mb-0">{{ appt.patient.user.get_full_name }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center bg-light p-3 rounded-3 h-100">
+                            <i class="fas fa-calendar-alt fa-2x text-secondary me-3"></i>
+                            <div>
+                                <h6 class="text-muted text-uppercase small fw-bold mb-1">Date & Time</h6>
+                                <p class="fw-bold mb-0">{{ appt.time_slot.date|date:"M d, Y" }} <br> <span class="fw-normal">{{ appt.time_slot.start_time|time:"g:i A" }} - {{ appt.time_slot.end_time|time:"g:i A" }}</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold border-bottom pb-2 mb-3">Patient's Reason for Visit</h6>
+                    <p class="bg-light p-3 rounded text-muted border">{{ appt.reason }}</p>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label for="id_notes" class="form-label fw-bold">Doctor's Notes (Optional)</label>
+                        {{ form.notes }}
+                        {% if form.notes.errors %}
+                            <div class="text-danger small mt-1">{{ form.notes.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">These notes will be visible to the patient.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="id_prescription" class="form-label fw-bold">Upload Prescription (Optional)</label>
+                        {{ form.prescription }}
+                        {% if form.prescription.errors %}
+                            <div class="text-danger small mt-1">{{ form.prescription.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold"><i class="fas fa-check-circle me-2"></i>Mark as Completed</button>
+                        <a href="{% url 'doctor_dashboard' %}" class="btn btn-link text-muted text-decoration-none mt-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for the Django form inputs */
+    #id_notes {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #212529;
+        background-color: #f8f9fa;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: 0.5rem;
+        transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+        min-height: 120px;
+    }
+    #id_prescription {
+        display: block;
+        width: 100%;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #212529;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: 0.5rem;
+    }
+    #id_notes:focus, #id_prescription:focus {
+        border-color: #86b7fe;
+        outline: 0;
+        box-shadow: 0 0 0 0.25rem rgba(13,110,253,.25);
+    }
+</style>
+

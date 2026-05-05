@@ -1,0 +1,119 @@
+{% include 'base.html' %}
+
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    .navbar {
+        background: rgba(255, 255, 255, 0.1) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .navbar-brand, .nav-link {
+        color: #fff !important;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        width: 100%;
+        max-width: 450px;
+        margin: 60px auto;
+        color: white;
+        transition: transform 0.3s ease;
+    }
+    .glass-card:hover {
+        transform: translateY(-5px);
+    }
+    .glass-input {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: white !important;
+        border-radius: 12px;
+        padding: 12px 15px;
+    }
+    .glass-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+    .glass-input:focus {
+        background: rgba(255, 255, 255, 0.2) !important;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2) !important;
+        border-color: rgba(255, 255, 255, 0.5) !important;
+    }
+    .btn-glass {
+        background: linear-gradient(45deg, #ff6b6b, #ff8e8b);
+        border: none;
+        border-radius: 25px;
+        padding: 12px;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    }
+    .btn-glass:hover {
+        background: linear-gradient(45deg, #ff8e8b, #ff6b6b);
+        transform: scale(1.02);
+        color: white;
+        box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+    }
+    .form-label {
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+        color: rgba(255,255,255,0.9);
+    }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center flex-grow-1">
+    <div class="glass-card">
+        <div class="text-center mb-4">
+            <i class="fas fa-user-circle fa-4x mb-3" style="color: rgba(255,255,255,0.9);"></i>
+            <h2 class="fw-bold">Welcome Back</h2>
+            <p class="mb-0" style="color: rgba(255,255,255,0.8);">Login to your DocBook account</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label class="form-label">Username or Email</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0" style="color: white; position: absolute; z-index: 10; margin-top: 10px; margin-left: 10px;"><i class="fas fa-user"></i></span>
+                    <input type="text" name="username" class="form-control glass-input ps-5" placeholder="Enter your username or email" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-0" style="color: white; position: absolute; z-index: 10; margin-top: 10px; margin-left: 10px;"><i class="fas fa-lock"></i></span>
+                    <input type="password" name="password" class="form-control glass-input ps-5" placeholder="Enter your password" required>
+                </div>
+            </div>
+
+            {% if error %}
+            <div class="alert alert-danger" style="background: rgba(255,0,0,0.2); border: 1px solid rgba(255,0,0,0.3); color: #fff; border-radius: 12px;">
+                <i class="fas fa-exclamation-circle me-2"></i> {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-glass">SIGN IN</button>
+            </div>
+        </form>
+        
+        <div class="text-center mt-4">
+            <p class="mb-1" style="color: rgba(255,255,255,0.8);">Don't have an account? <a href="{% url 'register' %}" class="text-white fw-bold" style="text-decoration: underline;">Register here</a></p>
+            <p class="mb-0" style="color: rgba(255,255,255,0.8); font-size: 0.85rem;">Are you a doctor? <a href="{% url 'register_doctor' %}" class="text-white fw-bold" style="text-decoration: underline;">Register your practice here</a></p>
+        </div>
+    </div>
+</div>

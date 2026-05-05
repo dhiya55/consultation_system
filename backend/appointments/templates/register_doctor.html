@@ -1,0 +1,180 @@
+{% include 'base.html' %}
+
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    .navbar {
+        background: rgba(255, 255, 255, 0.1) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .navbar-brand, .nav-link {
+        color: #fff !important;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        width: 100%;
+        max-width: 650px;
+        margin: 40px auto;
+        color: white;
+        transition: transform 0.3s ease;
+    }
+    .glass-card:hover {
+        transform: translateY(-5px);
+    }
+    .glass-input, .glass-select {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: white !important;
+        border-radius: 12px;
+        padding: 10px 15px;
+    }
+    .glass-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+    .glass-input:focus, .glass-select:focus {
+        background: rgba(255, 255, 255, 0.2) !important;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2) !important;
+        border-color: rgba(255, 255, 255, 0.5) !important;
+    }
+    .glass-select option {
+        background: #203a43;
+        color: white;
+    }
+    .btn-glass {
+        background: linear-gradient(45deg, #00b4db, #0083b0);
+        border: none;
+        border-radius: 25px;
+        padding: 12px;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 180, 219, 0.4);
+    }
+    .btn-glass:hover {
+        background: linear-gradient(45deg, #0083b0, #00b4db);
+        transform: scale(1.02);
+        color: white;
+        box-shadow: 0 6px 20px rgba(0, 180, 219, 0.6);
+    }
+    .form-label {
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        font-size: 0.85rem;
+        margin-bottom: 0.3rem;
+        color: rgba(255,255,255,0.9);
+    }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center flex-grow-1">
+    <div class="glass-card">
+        <div class="text-center mb-4">
+            <i class="fas fa-stethoscope fa-3x mb-3" style="color: rgba(255,255,255,0.9);"></i>
+            <h2 class="fw-bold">Doctor Registration</h2>
+            <p class="mb-0" style="color: rgba(255,255,255,0.8);">Join DocBook as a Medical Professional</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-control glass-input" placeholder="First Name" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-control glass-input" placeholder="Last Name" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0" style="color: white; position: absolute; z-index: 10; margin-top: 8px; margin-left: 10px;"><i class="fas fa-user"></i></span>
+                        <input type="text" name="username" class="form-control glass-input ps-5" placeholder="Username" required>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0" style="color: white; position: absolute; z-index: 10; margin-top: 8px; margin-left: 10px;"><i class="fas fa-envelope"></i></span>
+                        <input type="email" name="email" class="form-control glass-input ps-5" placeholder="Email Address" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password1" class="form-control glass-input" placeholder="Password" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="password2" class="form-control glass-input" placeholder="Confirm Password" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0" style="color: white; position: absolute; z-index: 10; margin-top: 8px; margin-left: 10px;"><i class="fas fa-phone"></i></span>
+                        <input type="text" name="phone" class="form-control glass-input ps-5" placeholder="Phone Number" required>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Specialization</label>
+                    <select name="specialization" class="form-select glass-select" required>
+                        <option value="" disabled selected>Select your specialty</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Dermatology">Dermatology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="General">General Physician</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Bio (Optional)</label>
+                <textarea name="bio" class="form-control glass-input" rows="2" placeholder="Tell us briefly about your medical background..."></textarea>
+            </div>
+
+            {% if form.errors %}
+            <div class="alert alert-danger" style="background: rgba(255,0,0,0.2); border: 1px solid rgba(255,0,0,0.3); color: #fff; border-radius: 12px; font-size: 0.9rem;">
+                <ul class="mb-0 ps-3">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li><strong>{{ field|title }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-glass">REGISTER AS DOCTOR</button>
+            </div>
+        </form>
+        
+        <div class="text-center mt-4">
+            <p class="mb-0" style="color: rgba(255,255,255,0.8);">Looking for patient registration? <a href="{% url 'register' %}" class="text-white fw-bold" style="text-decoration: underline;">Click here</a></p>
+        </div>
+    </div>
+</div>
+

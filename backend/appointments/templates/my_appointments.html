@@ -1,0 +1,93 @@
+{% include 'base.html' %}
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary"><i class="fas fa-calendar-alt"></i> My Appointments</h2>
+    <a href="{% url 'doctor_list' %}" class="btn btn-success rounded-pill px-4 shadow-sm"><i class="fas fa-plus me-1"></i> Book New</a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light text-muted">
+                <tr>
+                    <th class="ps-4 py-3">Doctor</th>
+                    <th class="py-3">Date & Time</th>
+                    <th class="py-3">Reason</th>
+                    <th class="py-3">Status</th>
+                    <th class="pe-4 py-3 text-end">Action / Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td class="ps-4 py-3">
+                        <div class="fw-bold text-dark">Dr. {{ appt.time_slot.doctor.user.get_full_name }}</div>
+                        <div class="text-muted small">{{ appt.time_slot.doctor.specialization }}</div>
+                    </td>
+                    <td class="py-3">
+                        <div class="fw-semibold">{{ appt.time_slot.date|date:"M d, Y" }}</div>
+                        <div class="text-muted small">{{ appt.time_slot.start_time|time:"g:i A" }}</div>
+                    </td>
+                    <td class="py-3 text-muted">
+                        {{ appt.reason|truncatewords:5 }}
+                    </td>
+                    <td class="py-3">
+                        {% if appt.status == 'Pending' %}
+                            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">Pending</span>
+                        {% elif appt.status == 'Confirmed' %}
+                            <span class="badge bg-primary px-3 py-2 rounded-pill">Confirmed</span>
+                        {% elif appt.status == 'Completed' %}
+                            <span class="badge bg-success px-3 py-2 rounded-pill">Completed</span>
+                        {% else %}
+                            <span class="badge bg-secondary px-3 py-2 rounded-pill">Cancelled</span>
+                        {% endif %}
+                    </td>
+                    <td class="pe-4 py-3 text-end">
+                        {% if appt.status == 'Pending' or appt.status == 'Confirmed' %}
+                            <a href="{% url 'cancel_appointment' appt.id %}" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="return confirm('Are you sure you want to cancel this appointment?');">Cancel</a>
+                        {% elif appt.status == 'Completed' %}
+                            <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#notesModal{{ appt.id }}">
+                                View Notes
+                            </button>
+                            
+                            <!-- Notes Modal -->
+                            <div class="modal fade text-start" id="notesModal{{ appt.id }}" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content rounded-4 border-0 shadow">
+                                        <div class="modal-header border-bottom-0 pb-0">
+                                            <h5 class="modal-title fw-bold">Doctor's Notes</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body pt-3 pb-4">
+                                            <div class="bg-light p-3 rounded-3 mb-3">
+                                                <p class="mb-0">{{ appt.notes|default:"No notes provided."|linebreaks }}</p>
+                                            </div>
+                                            {% if appt.prescription %}
+                                                <a href="{{ appt.prescription.url }}" target="_blank" class="btn btn-primary rounded-pill w-100">
+                                                    <i class="fas fa-file-prescription me-2"></i> Download Prescription
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% else %}
+                            <span class="text-muted small">-</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center py-5">
+                        <i class="fas fa-calendar-times fa-3x text-muted opacity-25 mb-3"></i>
+                        <h5 class="text-muted mb-1">No appointments found</h5>
+                        <p class="text-muted small mb-0">You haven't booked any appointments yet.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
